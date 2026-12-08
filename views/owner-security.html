@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Settings — YOS MENS WEAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/auth.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-common.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-pages.css?v=20261208" />
+  </head>
+  <body>
+    <div id="admin-layout" class="admin-layout">
+      <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+      <aside class="admin-sidebar" aria-label="Admin sidebar navigation">
+        <div class="sidebar-top">
+          <div class="sidebar-brand">
+            <a href="/owner/dashboard" class="sidebar-brand-link">
+              <img src="/images/yos-crest.svg" alt="YOS" />
+              <span class="sidebar-brand-text">YOS ADMIN</span>
+            </a>
+            <button type="button" id="sidebar-collapse-btn" class="sidebar-collapse-btn" aria-label="Collapse sidebar">
+              <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="/owner/dashboard" class="sidebar-link" data-nav="overview"><i class="fa-solid fa-chart-pie"></i><span class="sidebar-label">Overview</span></a>
+            <a href="/owner/customers" class="sidebar-link" data-nav="customers"><i class="fa-solid fa-users"></i><span class="sidebar-label">All Customers</span></a>
+            <a href="/owner/customers?action=add" class="sidebar-link" data-nav="add-customer"><i class="fa-solid fa-user-plus"></i><span class="sidebar-label">Add Customer</span></a>
+            <a href="/owner/customers?mode=stamps" class="sidebar-link" data-nav="stamps"><i class="fa-solid fa-stamp"></i><span class="sidebar-label">Stamp Management</span></a>
+            <a href="/owner/rewards" class="sidebar-link" data-nav="rewards"><i class="fa-solid fa-gift"></i><span class="sidebar-label">Rewards</span></a>
+            <a href="/owner/transactions" class="sidebar-link" data-nav="transactions"><i class="fa-solid fa-clock-rotate-left"></i><span class="sidebar-label">Transaction History</span></a>
+            <a href="/owner/security" class="sidebar-link" data-nav="security"><i class="fa-solid fa-shield-halved"></i><span class="sidebar-label">Security Settings</span></a>
+            <a href="/owner/settings" class="sidebar-link" data-nav="settings"><i class="fa-solid fa-sliders"></i><span class="sidebar-label">Shop Settings</span></a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button type="button" id="owner-logout-btn" class="sidebar-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="sidebar-label">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="admin-page-title">Security Settings &amp; PIN Control</h1>
+          </div>
+          <div class="admin-owner-meta">
+            <span id="admin-shop-name">YOS MENS WEAR</span>
+            <span aria-hidden="true">&middot;</span>
+            <strong id="admin-owner-name" style="color:var(--gold-primary);">Owner</strong>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <div id="pin-warning-banner" class="pin-warning-banner hidden">
+            <div class="pin-warning-text">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Initial default PIN (0000) is currently active. Enter 0000 as Current PIN below to set your permanent 4-digit PIN.</span>
+            </div>
+          </div>
+
+          <section class="charts-grid">
+            <article class="panel-card">
+              <h2 class="panel-title">Change Security PIN</h2>
+              <p class="text-muted" style="font-size:0.88rem;">
+                Requires your current 4-digit PIN. Maximum 5 failed attempts before temporary lockout.
+              </p>
+              <div id="change-pin-msg" class="hidden"></div>
+
+              <form id="change-pin-form" class="auth-form">
+                <div class="form-group">
+                  <label for="currentPin" class="form-label">Current 4-Digit PIN</label>
+                  <div class="input-with-action">
+                    <input id="currentPin" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" class="form-input font-mono" placeholder="••••" required />
+                    <button type="button" class="input-action-btn" data-toggle-password="currentPin" aria-label="Toggle PIN visibility">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="newPin" class="form-label">New 4-Digit PIN</label>
+                  <div class="input-with-action">
+                    <input id="newPin" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" class="form-input font-mono" placeholder="4 digits" required />
+                    <button type="button" class="input-action-btn" data-toggle-password="newPin" aria-label="Toggle PIN visibility">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="confirmNewPin" class="form-label">Confirm New PIN</label>
+                  <div class="input-with-action">
+                    <input id="confirmNewPin" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" class="form-input font-mono" placeholder="Re-enter 4 digits" required />
+                    <button type="button" class="input-action-btn" data-toggle-password="confirmNewPin" aria-label="Toggle PIN visibility">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" id="change-pin-btn" class="btn btn-gold">
+                  <i class="fa-solid fa-key"></i>
+                  <span>Update Security PIN</span>
+                </button>
+              </form>
+            </article>
+
+            <article class="panel-card">
+              <h2 class="panel-title">Forgot / Reset Security PIN</h2>
+              <p class="text-muted" style="font-size:0.88rem;">
+                Verify your owner account password and Security Recovery Code to reset a forgotten or locked Security PIN.
+              </p>
+              <div id="reset-pin-msg" class="hidden"></div>
+              <div id="reset-pin-recovery-display" class="recovery-banner hidden"></div>
+
+              <form id="reset-pin-form" class="auth-form">
+                <div class="form-group">
+                  <label for="resetPinPassword" class="form-label">Owner Account Password</label>
+                  <div class="input-with-action">
+                    <input id="resetPinPassword" type="password" class="form-input" placeholder="Enter your owner password" required />
+                    <button type="button" class="input-action-btn" data-toggle-password="resetPinPassword" aria-label="Toggle password">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="resetPinRecoveryCode" class="form-label">Security Recovery Code</label>
+                  <input id="resetPinRecoveryCode" type="text" class="form-input font-mono" placeholder="YOS-XXXX-XXXX" required />
+                </div>
+                <div class="form-group">
+                  <label for="resetNewPin" class="form-label">New 4-Digit PIN</label>
+                  <input id="resetNewPin" type="password" maxlength="4" inputmode="numeric" pattern="\d{4}" class="form-input font-mono" placeholder="4 digits" required />
+                </div>
+                <div class="form-group">
+                  <label for="resetConfirmNewPin" class="form-label">Confirm New PIN</label>
+                  <input id="resetConfirmNewPin" type="password" maxlength="4" inputmode="numeric" pattern="\d{4}" class="form-input font-mono" placeholder="Re-enter 4 digits" required />
+                </div>
+                <button type="submit" id="reset-pin-btn" class="btn btn-gold">
+                  <i class="fa-solid fa-rotate"></i>
+                  <span>Reset Security PIN</span>
+                </button>
+              </form>
+            </article>
+          </section>
+
+          <section class="panel-card">
+            <h2 class="panel-title">Security Recovery Code</h2>
+            <p class="text-muted" style="font-size:0.88rem;">
+              Generate or rotate your Security Recovery Code using your owner account password. Keep the code stored securely offline.
+            </p>
+            <div id="recovery-gen-msg" class="hidden"></div>
+            <div id="recovery-gen-display" class="recovery-banner hidden"></div>
+            <form id="generate-recovery-form" class="auth-form" style="max-width:460px;">
+              <div class="form-group">
+                <label for="recoveryGenPassword" class="form-label">Verify Owner Password</label>
+                <div class="input-with-action">
+                  <input id="recoveryGenPassword" type="password" class="form-input" placeholder="Enter your owner password" required />
+                  <button type="button" class="input-action-btn" data-toggle-password="recoveryGenPassword" aria-label="Toggle password">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" id="generate-recovery-btn" class="btn btn-outline">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Generate New Recovery Code</span>
+              </button>
+            </form>
+          </section>
+
+          <section class="panel-card">
+            <h2 class="panel-title">Security Audit Log</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Details</th>
+                    <th>Status</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-logs-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/owner-security.js?v=20261208"></script>
+  </body>
+</html>

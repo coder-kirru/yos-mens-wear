@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop Settings — YOS MENS WEAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/auth.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-common.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-pages.css?v=20261208" />
+  </head>
+  <body>
+    <div id="admin-layout" class="admin-layout">
+      <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+      <aside class="admin-sidebar" aria-label="Admin sidebar navigation">
+        <div class="sidebar-top">
+          <div class="sidebar-brand">
+            <a href="/owner/dashboard" class="sidebar-brand-link">
+              <img src="/images/yos-crest.svg" alt="YOS" />
+              <span class="sidebar-brand-text">YOS ADMIN</span>
+            </a>
+            <button type="button" id="sidebar-collapse-btn" class="sidebar-collapse-btn" aria-label="Collapse sidebar">
+              <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="/owner/dashboard" class="sidebar-link" data-nav="overview"><i class="fa-solid fa-chart-pie"></i><span class="sidebar-label">Overview</span></a>
+            <a href="/owner/customers" class="sidebar-link" data-nav="customers"><i class="fa-solid fa-users"></i><span class="sidebar-label">All Customers</span></a>
+            <a href="/owner/customers?action=add" class="sidebar-link" data-nav="add-customer"><i class="fa-solid fa-user-plus"></i><span class="sidebar-label">Add Customer</span></a>
+            <a href="/owner/customers?mode=stamps" class="sidebar-link" data-nav="stamps"><i class="fa-solid fa-stamp"></i><span class="sidebar-label">Stamp Management</span></a>
+            <a href="/owner/rewards" class="sidebar-link" data-nav="rewards"><i class="fa-solid fa-gift"></i><span class="sidebar-label">Rewards</span></a>
+            <a href="/owner/transactions" class="sidebar-link" data-nav="transactions"><i class="fa-solid fa-clock-rotate-left"></i><span class="sidebar-label">Transaction History</span></a>
+            <a href="/owner/security" class="sidebar-link" data-nav="security"><i class="fa-solid fa-shield-halved"></i><span class="sidebar-label">Security Settings</span></a>
+            <a href="/owner/settings" class="sidebar-link" data-nav="settings"><i class="fa-solid fa-sliders"></i><span class="sidebar-label">Shop Settings</span></a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button type="button" id="owner-logout-btn" class="sidebar-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="sidebar-label">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="admin-page-title">Shop &amp; Reward Settings</h1>
+          </div>
+          <div class="admin-owner-meta">
+            <span id="admin-shop-name">YOS MENS WEAR</span>
+            <span aria-hidden="true">&middot;</span>
+            <strong id="admin-owner-name" style="color:var(--gold-primary);">Owner</strong>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <section class="settings-grid">
+            <article class="panel-card">
+              <h2 class="panel-title">Configure Brand, Reward &amp; Contact Channels</h2>
+              <div id="settings-msg" class="hidden"></div>
+
+              <form id="shop-settings-form" class="auth-form">
+                <div class="form-group">
+                  <label for="settingShopName" class="form-label">Shop Name</label>
+                  <input id="settingShopName" type="text" class="form-input" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="settingRewardName" class="form-label">6-Stamp Reward Title</label>
+                  <input id="settingRewardName" type="text" class="form-input" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="settingRewardDesc" class="form-label">Reward Description</label>
+                  <textarea id="settingRewardDesc" class="form-textarea"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="settingInstagramUrl" class="form-label">Instagram Profile URL</label>
+                  <input id="settingInstagramUrl" type="url" class="form-input" placeholder="https://instagram.com/yourhandle" />
+                </div>
+
+                <div class="form-group">
+                  <label for="settingWhatsappNumber" class="form-label">WhatsApp Business Number</label>
+                  <input id="settingWhatsappNumber" type="tel" class="form-input font-mono" placeholder="10-digit Indian number or with country code" />
+                </div>
+
+                <button type="submit" id="save-settings-btn" class="btn btn-gold">
+                  <i class="fa-solid fa-floppy-disk"></i>
+                  <span>Save Shop Settings</span>
+                </button>
+              </form>
+            </article>
+
+            <article id="settings-preview-box" class="panel-card">
+              <h2 class="panel-title">Customer Card Preview</h2>
+              <div>
+                <div class="text-muted" style="font-size:0.8rem;">Brand Name</div>
+                <strong id="preview-shop-name" class="gold-text font-display" style="font-size:1.35rem;">YOS MENS WEAR</strong>
+              </div>
+              <div>
+                <div class="text-muted" style="font-size:0.8rem;">Active 6-Stamp Reward</div>
+                <strong id="preview-reward-name" style="font-size:1.05rem;">Complimentary Tailored Privilege</strong>
+                <p id="preview-reward-desc" class="text-muted" style="font-size:0.88rem;margin-top:4px;"></p>
+              </div>
+              <div>
+                <div class="text-muted" style="font-size:0.8rem;">Instagram Link</div>
+                <div id="preview-instagram-status" class="font-mono" style="font-size:0.85rem;word-break:break-all;">Not configured yet</div>
+              </div>
+              <div>
+                <div class="text-muted" style="font-size:0.8rem;">WhatsApp Business</div>
+                <div id="preview-whatsapp-status" class="font-mono" style="font-size:0.85rem;">Not configured yet</div>
+              </div>
+              <div data-instagram-slot></div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/owner-settings.js?v=20261208"></script>
+  </body>
+</html>

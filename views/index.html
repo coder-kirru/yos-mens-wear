@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOS MENS WEAR — Style That Defines You</title>
+    <meta
+      name="description"
+      content="Discover premium menswear and enjoy exclusive rewards with the YOS MENS WEAR digital loyalty program in Shahapur."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/home.css?v=20261208" />
+  </head>
+  <body class="home-page">
+    <!-- 1. Compact Premium Glassmorphism Navbar (max-height 76px) -->
+    <header class="home-navbar" id="top">
+      <div class="home-navbar-inner">
+        <a href="#top" class="home-brand-lockup" aria-label="YOS MENS WEAR Home">
+          <img src="/images/yos-crest.svg" alt="YOS MENS WEAR Crest" class="home-brand-crest" />
+          <span class="home-brand-name" data-shop-name>YOS MENS WEAR</span>
+        </a>
+
+        <nav class="home-nav-links" aria-label="Primary navigation">
+          <a href="#top" class="home-nav-link active">Home</a>
+          <a href="#discover-videos" class="home-nav-link">Collection</a>
+          <a href="#loyalty-program" class="home-nav-link">Loyalty Card</a>
+          <a href="/login" class="home-nav-link">Member Login</a>
+          <a href="/owner/login" class="home-nav-link">Owner Portal</a>
+        </nav>
+
+        <div class="home-nav-actions">
+          <a href="/register" class="btn btn-gold btn-sm home-nav-cta">Join Loyalty Club</a>
+          <button
+            type="button"
+            id="mobile-nav-toggle"
+            class="mobile-hamburger-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden" aria-label="Mobile navigation">
+        <a href="#top" class="mobile-nav-link">Home</a>
+        <a href="#discover-videos" class="mobile-nav-link">Collection</a>
+        <a href="#loyalty-program" class="mobile-nav-link">Loyalty Card</a>
+        <a href="/login" class="mobile-nav-link">Member Login</a>
+        <a href="/owner/login" class="mobile-nav-link">Owner Portal</a>
+        <a href="/register" class="btn btn-gold mobile-nav-cta">Join Loyalty Club</a>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <!-- 2 & 3. Balanced 50/50 Hero Section with Cropped Interior Shop Photo -->
+      <section class="hero-section" aria-label="Hero showcase">
+        <div class="hero-content">
+          <span class="hero-tagline">STYLE THAT DEFINES YOU</span>
+          <h1 class="hero-heading">
+            Premium Style.<br />
+            Everyday Confidence.
+          </h1>
+          <p class="hero-description">
+            Discover premium menswear and enjoy exclusive rewards with the
+            <span data-shop-name>YOS MENS WEAR</span> digital loyalty program. Collect six stamps and
+            unlock your reward.
+          </p>
+          <div class="hero-actions">
+            <a href="/register" id="hero-primary-cta" class="btn btn-gold">
+              <i class="fa-solid fa-crown"></i>
+              <span>Claim Your Stamp Card</span>
+            </a>
+            <a href="/login" class="btn btn-outline-silver">
+              <i class="fa-solid fa-right-to-bracket"></i>
+              <span>Member Login</span>
+            </a>
+          </div>
+          <div class="hero-highlights">
+            <span>6-Stamp Digital Card</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>Instant Registration</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>Shahapur Flagship</span>
+          </div>
+        </div>
+
+        <div class="hero-media-col">
+          <div class="hero-store-frame">
+            <img
+              id="hero-store-img"
+              src="/images/store.jpeg"
+              alt="YOS MENS WEAR Shahapur store interior featuring clothing racks and curated shelves"
+              class="hero-store-img"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Brand Identity Section (Metallic Silver Branding Card) -->
+      <section id="about-brand" class="home-section reveal-fade" aria-label="About Our Brand">
+        <div class="about-brand-grid">
+          <div class="brand-card-frame">
+            <img
+              id="home-brand-banner-img"
+              src="/src/assets/images/regenerated_image_1796704579556.jpg"
+              alt="Official YOS MENS WEAR Metallic Silver Brand Card"
+              class="brand-card-img"
+              loading="lazy"
+            />
+            <div id="home-brand-banner-fallback" class="media-missing-card hidden">
+              <i class="fa-regular fa-image"></i>
+              <span class="media-missing-path">src/assets/images/regenerated_image_1796704579556.jpg</span>
+            </div>
+          </div>
+
+          <div class="about-brand-copy">
+            <span class="section-eyebrow-silver">About Our Brand</span>
+            <h2 class="section-heading">Crafted for Gentlemen of Distinction</h2>
+            <p class="section-body">
+              Rooted in refined tailoring and contemporary menswear,
+              <strong style="color:#F5F5F5;" data-shop-name>YOS MENS WEAR</strong> pairs brushed
+              metallic silver identity with timeless black luxury. From structured casual shirting to
+              celebration fits, every visit at our Shahapur boutique is curated for effortless
+              confidence.
+            </p>
+            <div class="brand-silver-rule">
+              <div>
+                <span class="silver-label">Signature Motto</span>
+                <div class="silver-value">STYLE THAT DEFINES YOU</div>
+              </div>
+              <div>
+                <span class="silver-label">Flagship Boutique</span>
+                <div class="silver-value">Shahapur, Karnataka</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Promotional Video Section ("Discover YOS Mens Wear") -->
+      <section id="discover-videos" class="home-section reveal-fade" aria-label="Discover YOS Mens Wear">
+        <div class="section-head-row">
+          <div>
+            <span class="section-eyebrow-gold">Original Boutique Films</span>
+            <h2 class="section-heading">Discover YOS Mens Wear</h2>
+            <p class="section-body">
+              Step inside our Shahapur showroom and explore our menswear collections in motion.
+            </p>
+          </div>
+          <div class="mobile-carousel-controls" aria-label="Swipe video controls">
+            <button type="button" id="discover-prev-btn" class="carousel-icon-btn" aria-label="Previous video">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" id="discover-next-btn" class="carousel-icon-btn" aria-label="Next video">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="discover-video-track" class="discover-video-grid">
+          <!-- Video 1 -->
+          <article class="discover-video-card" data-video-card="0">
+            <div class="discover-video-stage">
+              <video
+                id="home-video-1"
+                class="discover-video-el"
+                src="/videos/video1.mp4#t=1.2"
+                preload="metadata"
+                playsinline
+                data-thumb-time="1.2"
+              ></video>
+              <button
+                type="button"
+                class="video-play-overlay"
+                data-play-video="0"
+                aria-label="Play Showroom Lighting video"
+              >
+                <i class="fa-solid fa-play"></i>
+              </button>
+            </div>
+            <div class="discover-video-bar">
+              <div>
+                <div class="video-meta-kicker">01 &middot; SHOWROOM</div>
+                <h3 class="video-meta-title">Inside YOS Mens Wear</h3>
+              </div>
+              <div class="video-btn-group">
+                <button type="button" class="video-mini-btn" data-toggle-play="0" aria-label="Play or pause video 1">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button type="button" class="video-mini-btn" data-toggle-mute="0" aria-label="Mute or unmute video 1">
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button type="button" class="video-mini-btn" data-toggle-full="0" aria-label="Fullscreen video 1">
+                  <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video 2 -->
+          <article class="discover-video-card" data-video-card="1">
+            <div class="discover-video-stage">
+              <video
+                id="home-video-2"
+                class="discover-video-el"
+                src="/videos/video2.mp4#t=0.4"
+                preload="metadata"
+                playsinline
+                data-thumb-time="0.4"
+              ></video>
+              <button
+                type="button"
+                class="video-play-overlay"
+                data-play-video="1"
+                aria-label="Play Storefront Exterior video"
+              >
+                <i class="fa-solid fa-play"></i>
+              </button>
+            </div>
+            <div class="discover-video-bar">
+              <div>
+                <div class="video-meta-kicker">02 &middot; STOREFRONT</div>
+                <h3 class="video-meta-title">Shahapur Flagship</h3>
+              </div>
+              <div class="video-btn-group">
+                <button type="button" class="video-mini-btn" data-toggle-play="1" aria-label="Play or pause video 2">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button type="button" class="video-mini-btn" data-toggle-mute="1" aria-label="Mute or unmute video 2">
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button type="button" class="video-mini-btn" data-toggle-full="1" aria-label="Fullscreen video 2">
+                  <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video 3 -->
+          <article class="discover-video-card" data-video-card="2">
+            <div class="discover-video-stage">
+              <video
+                id="home-video-3"
+                class="discover-video-el"
+                src="/videos/video3.mp4#t=0.5"
+                preload="metadata"
+                playsinline
+                data-thumb-time="0.5"
+              ></video>
+              <button
+                type="button"
+                class="video-play-overlay"
+                data-play-video="2"
+                aria-label="Play Boutique Floor Tour video"
+              >
+                <i class="fa-solid fa-play"></i>
+              </button>
+            </div>
+            <div class="discover-video-bar">
+              <div>
+                <div class="video-meta-kicker">03 &middot; COLLECTION</div>
+                <h3 class="video-meta-title">Tailored Floor &amp; Craft</h3>
+              </div>
+              <div class="video-btn-group">
+                <button type="button" class="video-mini-btn" data-toggle-play="2" aria-label="Play or pause video 3">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button type="button" class="video-mini-btn" data-toggle-mute="2" aria-label="Mute or unmute video 3">
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button type="button" class="video-mini-btn" data-toggle-full="2" aria-label="Fullscreen video 3">
+                  <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mobile-carousel-dots" aria-label="Video slide indicators">
+          <button type="button" class="carousel-dot active" data-dot-index="0" aria-label="Slide 1"></button>
+          <button type="button" class="carousel-dot" data-dot-index="1" aria-label="Slide 2"></button>
+          <button type="button" class="carousel-dot" data-dot-index="2" aria-label="Slide 3"></button>
+        </div>
+      </section>
+
+      <!-- 6. Loyalty Program Section (Six-Stamp Reward System + 3 Simple Steps) -->
+      <section id="loyalty-program" class="home-section reveal-fade" aria-label="Six-Stamp Loyalty Program">
+        <div class="loyalty-program-grid">
+          <div class="loyalty-program-copy">
+            <span class="section-eyebrow-gold">Digital Stamp Card</span>
+            <h2 class="section-heading">Six-Stamp Gentlemen's Loyalty Program</h2>
+            <p class="section-body">
+              Carry your permanent digital stamp card on your phone—no paper cards to misplace. Earn a
+              verified golden stamp on qualifying purchases and unlock signature rewards.
+            </p>
+
+            <ol class="loyalty-steps-list">
+              <li class="loyalty-step-item">
+                <span class="loyalty-step-num">01</span>
+                <div>
+                  <h3>Register your membership.</h3>
+                  <p>Sign up once with your full name and 10-digit Indian mobile number.</p>
+                </div>
+              </li>
+              <li class="loyalty-step-item">
+                <span class="loyalty-step-num">02</span>
+                <div>
+                  <h3>Shop and collect six stamps.</h3>
+                  <p>Share your Customer ID at checkout to receive verified golden stamps.</p>
+                </div>
+              </li>
+              <li class="loyalty-step-item">
+                <span class="loyalty-step-num">03</span>
+                <div>
+                  <h3>Unlock your exclusive reward.</h3>
+                  <p id="home-reward-desc">
+                    Enjoy an exclusive ₹1,000 bespoke tailoring credit or signature luxury accessory upon
+                    completing 6 stamps.
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="loyalty-cta-wrap">
+              <a href="/register" class="btn btn-gold">
+                <i class="fa-solid fa-crown"></i>
+                <span>Join Loyalty Club</span>
+              </a>
+              <span class="reward-tag-inline" id="home-reward-name">Complimentary Tailored Privilege</span>
+            </div>
+          </div>
+
+          <div class="loyalty-preview-card" aria-label="Digital six-stamp card preview">
+            <div class="preview-card-head">
+              <div class="preview-card-brand">
+                <img src="/images/yos-crest.svg" alt="YOS Crest" />
+                <div>
+                  <div class="preview-brand-name" data-shop-name>YOS MENS WEAR</div>
+                  <div class="preview-brand-sub">STYLE THAT DEFINES YOU</div>
+                </div>
+              </div>
+              <span class="preview-stamp-ratio">3 / 6</span>
+            </div>
+
+            <div class="preview-stamp-grid">
+              <div class="preview-slot filled">
+                <span class="preview-yos">YOS</span>
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div class="preview-slot filled">
+                <span class="preview-yos">YOS</span>
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div class="preview-slot filled">
+                <span class="preview-yos">YOS</span>
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div class="preview-slot empty"><span>04</span></div>
+              <div class="preview-slot empty"><span>05</span></div>
+              <div class="preview-slot empty"><span>06</span></div>
+            </div>
+
+            <div class="preview-progress-wrap">
+              <div class="preview-progress-labels">
+                <span>Halfway there</span>
+                <span>3 stamps to reward</span>
+              </div>
+              <div class="preview-progress-track">
+                <div class="preview-progress-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Contact & Boutique Info Section -->
+      <section id="contact" class="home-section reveal-fade" aria-label="Contact and Boutique Details">
+        <div class="contact-card-grid">
+          <div class="contact-brand-col">
+            <span class="section-eyebrow-silver">Visit Our Store</span>
+            <h2 class="section-heading" data-shop-name>YOS MENS WEAR</h2>
+            <p class="contact-tagline">STYLE THAT DEFINES YOU</p>
+            <p class="contact-address">
+              <i class="fa-solid fa-location-dot"></i>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=YOS+MENS+WEAR+Beside+Adishwar+Electro+World+Shahapur+Karnataka+585223"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Beside Adishwar Electro World, Shahapur, Karnataka - 585223.
+              </a>
+            </p>
+          </div>
+
+          <div class="contact-channels-col">
+            <a href="tel:+918880813223" class="home-contact-item">
+              <span class="contact-badge-silver"><i class="fa-solid fa-phone"></i></span>
+              <div>
+                <span class="contact-item-label">Phone</span>
+                <span class="contact-item-value font-mono">+91 8880813223</span>
+              </div>
+            </a>
+
+            <a
+              href="https://wa.me/918880813223"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="home-contact-item"
+            >
+              <span class="whatsapp-icon-badge"><i class="fa-brands fa-whatsapp"></i></span>
+              <div>
+                <span class="contact-item-label">WhatsApp</span>
+                <span class="contact-item-value font-mono">+91 8880813223</span>
+              </div>
+            </a>
+
+            <a
+              href="https://www.instagram.com/yosmenswear/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="home-contact-item"
+            >
+              <span class="instagram-icon-badge"><i class="fa-brands fa-instagram"></i></span>
+              <div>
+                <span class="contact-item-label">Instagram</span>
+                <span class="contact-item-value">@yosmenswear</span>
+              </div>
+            </a>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=YOS+MENS+WEAR+Beside+Adishwar+Electro+World+Shahapur+Karnataka+585223"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="home-contact-item"
+            >
+              <span class="contact-badge-gold"><i class="fa-solid fa-location-dot"></i></span>
+              <div>
+                <span class="contact-item-label">Directions</span>
+                <span class="contact-item-value">Shahapur, Karnataka - 585223</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand-line">
+        <strong class="gold-text font-display" style="font-size:1.2rem;letter-spacing:0.12em;" data-shop-name>
+          YOS MENS WEAR
+        </strong>
+        <span> &middot; STYLE THAT DEFINES YOU</span>
+      </div>
+      <div class="footer-links">
+        <a href="/register">Customer Register</a>
+        <a href="/login">Customer Login</a>
+        <a href="/owner/login">Owner Login</a>
+        <a href="/owner/register">Owner Setup</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/home.js?v=20261208"></script>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Initial Setup — YOS MENS WEAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/auth.css?v=20261208" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand-wordmark">YOS MENS WEAR</a>
+        <nav class="topbar-nav" aria-label="Navigation">
+          <a href="/" class="topbar-link">Home</a>
+          <a href="/owner/login" class="topbar-link">Owner Login</a>
+        </nav>
+        <div class="topbar-actions">
+          <a href="/owner/login" class="btn btn-outline btn-sm">Owner Login</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-showcase">
+        <div class="auth-crest-row">
+          <img src="/images/yos-crest.svg" alt="YOS MENS WEAR Crest" class="auth-crest-img" />
+          <div>
+            <div class="gold-text font-display" style="font-size:1.35rem;font-weight:700;letter-spacing:0.12em;">YOS MENS WEAR</div>
+            <div class="text-muted" style="font-size:0.85rem;">Executive Store Administration</div>
+          </div>
+        </div>
+        <h1 class="auth-showcase-title">Authorized Owner System Setup</h1>
+        <p class="auth-showcase-copy">
+          Initialize the primary store owner account for YOS MENS WEAR. Once the first owner account is created, public owner registration is permanently locked.
+        </p>
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-key"></i>
+            <span>Protected initial provisioning &amp; bcrypt password hashing</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Starts with temporary PIN 0000—must be changed before issuing stamps</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card auth-card">
+        <div class="auth-card-header">
+          <h2 class="auth-card-title">Owner Registration</h2>
+          <p class="auth-card-subtitle">Initial authorized system setup only.</p>
+        </div>
+
+        <div id="owner-setup-loader" class="page-loader">
+          <span class="spinner"></span>
+          <span>Checking system setup status...</span>
+        </div>
+
+        <div id="owner-registration-locked" class="alert-box alert-warning hidden">
+          <i class="fa-solid fa-lock" style="margin-top:3px;"></i>
+          <div>
+            <strong>Owner Registration Disabled</strong>
+            <p style="margin-top:4px;">
+              An authorized owner account has already been provisioned for YOS MENS WEAR. Public owner registration is closed.
+            </p>
+            <a href="/owner/login" class="btn btn-gold btn-sm" style="margin-top:12px;">Go to Owner Login</a>
+          </div>
+        </div>
+
+        <div id="owner-reg-error" class="alert-box alert-error hidden"></div>
+
+        <form id="owner-register-form" class="auth-form hidden">
+          <div class="form-group">
+            <label for="ownerFullName" class="form-label">Owner Full Name</label>
+            <input id="ownerFullName" type="text" class="form-input" placeholder="e.g., Yashwardhan Singh" required />
+          </div>
+
+          <div class="form-group">
+            <label for="shopName" class="form-label">Shop Name</label>
+            <input id="shopName" type="text" class="form-input" value="YOS MENS WEAR" required />
+          </div>
+
+          <div class="form-group">
+            <label for="ownerPhone" class="form-label">10-Digit Mobile Number</label>
+            <div class="phone-prefix-wrap">
+              <span class="phone-prefix">+91</span>
+              <input id="ownerPhone" type="tel" inputmode="numeric" maxlength="16" class="form-input font-mono" placeholder="9876543210" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ownerEmail" class="form-label">Email Address</label>
+            <input id="ownerEmail" type="email" class="form-input" placeholder="owner@yosmenswear.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="ownerPassword" class="form-label">Password (min 8 characters)</label>
+            <div class="input-with-action">
+              <input id="ownerPassword" type="password" minlength="8" class="form-input" placeholder="Create strong password" required />
+              <button type="button" class="input-action-btn" data-toggle-password="ownerPassword" aria-label="Toggle password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ownerConfirmPassword" class="form-label">Confirm Password</label>
+            <div class="input-with-action">
+              <input id="ownerConfirmPassword" type="password" minlength="8" class="form-input" placeholder="Re-enter password" required />
+              <button type="button" class="input-action-btn" data-toggle-password="ownerConfirmPassword" aria-label="Toggle confirm password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="setup-token-group" class="form-group hidden">
+            <label for="setupToken" class="form-label">Private Setup Token</label>
+            <input id="setupToken" type="password" class="form-input font-mono" placeholder="Enter private OWNER_SETUP_TOKEN" />
+          </div>
+
+          <button type="submit" id="owner-register-btn" class="btn btn-gold">
+            <i class="fa-solid fa-crown"></i>
+            <span>Create Owner Account</span>
+          </button>
+        </form>
+
+        <div id="recovery-code-box" class="recovery-banner hidden">
+          <strong>Save Your Security Recovery Code</strong>
+          <p class="text-muted">
+            Store this recovery code in a safe place. It is required (along with your owner password) if you ever need to reset your Security PIN or recover your password.
+          </p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#0b0b0b;border:1px solid var(--border-gold);border-radius:8px;">
+            <strong id="generated-recovery-code" class="font-mono gold-text" style="font-size:1.15rem;letter-spacing:0.08em;"></strong>
+            <button type="button" id="copy-recovery-code-btn" class="btn btn-ghost btn-sm">Copy</button>
+          </div>
+          <a href="/owner/security" class="btn btn-gold" style="margin-top:8px;">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Continue to Security Settings</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/owner-register.js?v=20261208"></script>
+  </body>
+</html>

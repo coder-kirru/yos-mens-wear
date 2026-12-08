@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Portal Login — YOS MENS WEAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/auth.css?v=20261208" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand-wordmark">YOS MENS WEAR</a>
+        <nav class="topbar-nav" aria-label="Navigation">
+          <a href="/" class="topbar-link">Home</a>
+          <a href="/login" class="topbar-link">Customer Login</a>
+          <a href="/owner/register" class="topbar-link">Initial Setup</a>
+        </nav>
+        <div class="topbar-actions">
+          <a href="/login" class="btn btn-outline btn-sm">Customer Portal</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-showcase">
+        <div class="auth-crest-row">
+          <img src="/images/yos-crest.svg" alt="YOS MENS WEAR Crest" class="auth-crest-img" />
+          <div>
+            <div class="gold-text font-display" style="font-size:1.35rem;font-weight:700;letter-spacing:0.12em;">YOS MENS WEAR</div>
+            <div class="text-muted" style="font-size:0.85rem;">Executive Store Administration</div>
+          </div>
+        </div>
+        <h1 class="auth-showcase-title">Store Owner Command Portal</h1>
+        <p class="auth-showcase-copy">
+          Manage registered loyalty patrons, authorize digital stamps with your 4-digit Security PIN, track redemptions, and customize store rewards.
+        </p>
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Role-protected owner session &amp; login attempt rate limiting</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Real-time loyalty analytics and transaction audit logs</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card auth-card">
+        <div class="auth-card-header">
+          <h2 class="auth-card-title">Owner Sign In</h2>
+          <p class="auth-card-subtitle">Use your registered email or 10-digit mobile number.</p>
+        </div>
+
+        <div id="owner-login-error" class="alert-box alert-error hidden"></div>
+
+        <form id="owner-login-form" class="auth-form">
+          <div class="form-group">
+            <label for="ownerIdentifier" class="form-label">Email or Mobile Number</label>
+            <input id="ownerIdentifier" type="text" class="form-input" placeholder="owner@yosmenswear.com or 9876543210" required />
+          </div>
+
+          <div class="form-group">
+            <label for="ownerPassword" class="form-label">Password</label>
+            <div class="input-with-action">
+              <input id="ownerPassword" type="password" class="form-input" placeholder="Enter your password" required />
+              <button type="button" class="input-action-btn" data-toggle-password="ownerPassword" aria-label="Show or hide password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-row-between">
+            <label class="checkbox-row">
+              <input id="rememberOwner" type="checkbox" />
+              <span>Remember me</span>
+            </label>
+            <button type="button" id="forgot-password-btn" class="auth-text-link">Forgot password?</button>
+          </div>
+
+          <button type="submit" id="owner-login-btn" class="btn btn-gold">
+            <i class="fa-solid fa-lock-open"></i>
+            <span>Sign In to Dashboard</span>
+          </button>
+        </form>
+
+        <div class="auth-footer-note">
+          <span>First time setting up the shop?</span>
+          <a href="/owner/register" class="auth-text-link">Initial Owner Setup &rarr;</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgot-password-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="glass-card modal-panel">
+        <div class="modal-header">
+          <h3 class="modal-title">Recover Owner Password</h3>
+          <button type="button" id="close-forgot-modal" class="modal-close-btn" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="forgot-error" class="alert-box alert-error hidden"></div>
+        <div id="forgot-success" class="recovery-banner hidden"></div>
+
+        <form id="forgot-reset-form" class="auth-form">
+          <div class="form-group">
+            <label for="recoveryIdentifier" class="form-label">Registered Email or Mobile</label>
+            <input id="recoveryIdentifier" type="text" class="form-input" placeholder="owner@yosmenswear.com or 9876543210" required />
+          </div>
+          <div class="form-group">
+            <label for="recoveryCodeInput" class="form-label">Security Recovery Code</label>
+            <input id="recoveryCodeInput" type="text" class="form-input font-mono" placeholder="YOS-XXXX-XXXX" required />
+          </div>
+          <div class="form-group">
+            <label for="recoveryNewPassword" class="form-label">New Password (min 8 chars)</label>
+            <input id="recoveryNewPassword" type="password" minlength="8" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="recoveryConfirmPassword" class="form-label">Confirm New Password</label>
+            <input id="recoveryConfirmPassword" type="password" minlength="8" class="form-input" required />
+          </div>
+          <button type="submit" id="forgot-submit-btn" class="btn btn-gold">Reset Password</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/js/owner-login.js?v=20261208"></script>
+  </body>
+</html>

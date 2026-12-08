@@ -1,0 +1,6 @@
+{
+  "name": "YOS MENS WEAR",
+  "description": "Luxury digital stamp card and loyalty management system for YOS MENS WEAR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

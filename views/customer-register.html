@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Registration — YOS MENS WEAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/auth.css?v=20261208" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand-wordmark">YOS MENS WEAR</a>
+        <nav class="topbar-nav" aria-label="Navigation">
+          <a href="/" class="topbar-link">Home</a>
+          <a href="/login" class="topbar-link">Customer Login</a>
+          <a href="/owner/login" class="topbar-link">Owner Portal</a>
+        </nav>
+        <div class="topbar-actions">
+          <a href="/login" class="btn btn-outline btn-sm">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-showcase">
+        <div class="auth-crest-row">
+          <img src="/images/yos-crest.svg" alt="YOS MENS WEAR Crest" class="auth-crest-img" />
+          <div>
+            <div class="gold-text font-display" style="font-size:1.35rem;font-weight:700;letter-spacing:0.12em;">YOS MENS WEAR</div>
+            <div class="text-muted" style="font-size:0.85rem;">Shop More. Earn More. Look Better.</div>
+          </div>
+        </div>
+        <h1 class="auth-showcase-title">One-Time Loyalty Registration</h1>
+        <p class="auth-showcase-copy">
+          Create your permanent digital stamp card in seconds. Each Indian 10-digit mobile number is linked to a single verified loyalty card.
+        </p>
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-id-card"></i>
+            <span>Automatic unique YOS Customer ID generation</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-crown"></i>
+            <span>Instant access to your digital loyalty dashboard</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-stamp"></i>
+            <span>Starts at 0/6 stamps—collect rewards every 6 visits</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card auth-card">
+        <div class="auth-card-header">
+          <h2 class="auth-card-title">Create Loyalty Card</h2>
+          <p class="auth-card-subtitle">Register once to activate your YOS MENS WEAR stamp card.</p>
+        </div>
+
+        <div id="register-error" class="alert-box alert-error hidden"></div>
+
+        <form id="customer-register-form" class="auth-form">
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              class="form-input"
+              placeholder="e.g., Arjun Sharma"
+              minlength="2"
+              maxlength="80"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phoneNumber" class="form-label">Mobile Number</label>
+            <div class="phone-prefix-wrap">
+              <span class="phone-prefix">+91</span>
+              <input
+                id="phoneNumber"
+                name="phoneNumber"
+                type="tel"
+                inputmode="numeric"
+                maxlength="16"
+                class="form-input font-mono"
+                placeholder="9876543210"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" id="register-submit-btn" class="btn btn-gold">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Register</span>
+          </button>
+        </form>
+
+        <div class="auth-footer-note">
+          <span>Already registered?</span>
+          <a href="/login" class="auth-text-link">Log in to your stamp card &rarr;</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/customer-register.js?v=20261208"></script>
+  </body>
+</html>

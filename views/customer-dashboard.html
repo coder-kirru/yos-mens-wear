@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Stamp Card — YOS MENS WEAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/customer-dashboard.css?v=20261208" />
+  </head>
+  <body>
+    <canvas id="confetti-canvas" class="confetti-canvas hidden"></canvas>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand-wordmark">YOS MENS WEAR</a>
+        <nav class="topbar-nav" aria-label="Member navigation">
+          <a href="/" class="topbar-link">Boutique Home</a>
+          <a href="#loyalty-card-section" class="topbar-link active">My Stamp Card</a>
+          <a href="#explore-store" class="topbar-link">Our Store</a>
+          <a href="#video-gallery" class="topbar-link">Showreel</a>
+          <a href="#contact-social" class="topbar-link">Visit &amp; Contact</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" id="refresh-card-btn" class="btn btn-ghost btn-sm" title="Sync latest stamps">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Sync</span>
+          </button>
+          <button type="button" id="customer-logout-btn" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="customer-main">
+      <div id="dashboard-loader" class="page-loader">
+        <span class="spinner"></span>
+        <span>Loading your digital loyalty card...</span>
+      </div>
+
+      <div id="dashboard-content" class="dashboard-sections hidden">
+        <!-- 1. YOS MENS WEAR Brand Logo & Welcome Message -->
+        <section class="welcome-banner" aria-label="Brand logo and member welcome">
+          <div>
+            <div class="welcome-brand-strip">
+              <img src="/images/yos-crest.svg" alt="YOS MENS WEAR Crest Logo" class="welcome-brand-crest" />
+              <div>
+                <div class="welcome-brand-title" data-shop-name>YOS MENS WEAR</div>
+                <div class="welcome-brand-tagline" data-shop-tagline>STYLE THAT DEFINES YOU</div>
+              </div>
+            </div>
+            <div class="welcome-greeting">Welcome Back</div>
+            <h1 class="welcome-name" id="customer-welcome-name">Member</h1>
+            <div class="welcome-meta">
+              <span>ID: <strong id="customer-id-value" class="font-mono gold-text"></strong></span>
+              <span aria-hidden="true">&middot;</span>
+              <span id="customer-phone-value" class="font-mono"></span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Member since <span id="customer-since-value" class="tabular-nums"></span></span>
+            </div>
+          </div>
+          <div class="welcome-secondary-tagline" data-shop-secondary-tagline>
+            PREMIUM STYLE. EVERYDAY CONFIDENCE.
+          </div>
+        </section>
+
+        <!-- 2. Existing Six-Stamp Digital Loyalty Card & 3. Loyalty Reward Progress -->
+        <section id="loyalty-card-section" class="glass-card loyalty-card" aria-label="Digital Loyalty Stamp Card">
+          <div class="loyalty-card-header">
+            <div class="loyalty-brand-lockup">
+              <img src="/images/yos-crest.svg" alt="YOS MENS WEAR Logo" />
+              <div>
+                <div class="loyalty-brand-name" data-shop-name>YOS MENS WEAR</div>
+                <div class="loyalty-brand-tagline" data-shop-tagline>STYLE THAT DEFINES YOU</div>
+              </div>
+            </div>
+            <div class="stamp-counter-readout">
+              <div class="stamp-counter-value" id="stamp-count-readout">0 / 6</div>
+              <div class="stamp-counter-label">Active Stamps</div>
+            </div>
+          </div>
+
+          <div id="stamp-grid" class="stamp-grid"></div>
+
+          <div class="progress-section">
+            <div class="progress-header">
+              <span class="progress-message" id="progress-message">Start shopping</span>
+              <span class="progress-remaining tabular-nums" id="progress-remaining">6 stamps remaining</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="reward-banner" id="reward-banner">
+            <div class="reward-banner-icon">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div>
+              <h2 class="reward-banner-title" id="reward-banner-title">Complimentary Tailored Privilege</h2>
+              <p class="reward-banner-desc" id="reward-banner-desc">
+                Collect 6 verified stamps in-store to unlock your reward.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-strip" aria-label="Loyalty reward summary">
+          <div class="stat-tile">
+            <span class="stat-tile-label">Reward Status</span>
+            <span class="stat-tile-value" id="stat-status">Collecting</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">Total Rewards Earned</span>
+            <span class="stat-tile-value" id="stat-earned">0</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">Rewards Redeemed</span>
+            <span class="stat-tile-value" id="stat-redeemed">0</span>
+          </div>
+        </section>
+
+        <!-- 4. Premium Brand Banner (img2.jpeg) -->
+        <section id="brand-banner" class="boutique-section reveal-section" aria-label="YOS MENS WEAR Brand Banner">
+          <div class="boutique-section-head">
+            <div>
+              <div class="section-kicker">Signature Menswear House</div>
+              <h2 class="section-heading">STYLE THAT DEFINES YOU</h2>
+            </div>
+            <span class="silver-text font-mono" style="font-size:0.8rem;letter-spacing:0.12em;">
+              PREMIUM STYLE. EVERYDAY CONFIDENCE.
+            </span>
+          </div>
+
+          <div class="media-frame" id="banner-media-frame">
+            <img
+              id="brand-banner-img"
+              src="/src/assets/images/regenerated_image_1796704579556.jpg"
+              alt="YOS MENS WEAR Official Brand Banner"
+              class="media-frame-image"
+              data-lightbox-title="YOS MENS WEAR — STYLE THAT DEFINES YOU"
+            />
+            <button
+              type="button"
+              id="banner-fullscreen-btn"
+              class="media-fullscreen-btn"
+              aria-label="View brand banner in fullscreen"
+            >
+              <i class="fa-solid fa-expand"></i>
+              <span>Fullscreen</span>
+            </button>
+            <div class="media-caption-bar">
+              <div>
+                <div class="media-caption-title">YOS MENS WEAR</div>
+                <div class="media-caption-sub">Shahapur's Premier Menswear Destination</div>
+              </div>
+            </div>
+            <div id="banner-fallback" class="media-fallback-box hidden">
+              <i class="fa-regular fa-image"></i>
+              <div class="media-fallback-title">Brand Banner Ready for Original Photo</div>
+              <p class="text-muted" style="font-size:0.86rem;max-width:46ch;">
+                Upload your official brand banner photo inside the static images folder to display it here in full quality:
+              </p>
+              <span class="media-fallback-path">src/assets/images/regenerated_image_1796704579556.jpg</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Explore Our Store Section (img 1.jpeg) -->
+        <section id="explore-store" class="boutique-section reveal-section" aria-label="Explore Our Store">
+          <div class="boutique-section-head">
+            <div>
+              <div class="section-kicker">About Our Store</div>
+              <h2 class="section-heading">Explore Our Store</h2>
+            </div>
+          </div>
+
+          <div class="explore-store-grid">
+            <div class="media-frame" id="store-media-frame">
+              <img
+                id="store-photo-img"
+                src="/images/store.jpeg"
+                alt="Inside YOS MENS WEAR Store in Shahapur"
+                class="media-frame-image"
+                loading="lazy"
+                data-lightbox-title="YOS MENS WEAR — Shahapur Boutique"
+              />
+              <button
+                type="button"
+                id="store-fullscreen-btn"
+                class="media-fullscreen-btn"
+                aria-label="View store photo in fullscreen"
+              >
+                <i class="fa-solid fa-expand"></i>
+                <span>Fullscreen</span>
+              </button>
+              <div id="store-fallback" class="media-fallback-box hidden">
+                <i class="fa-solid fa-store"></i>
+                <div class="media-fallback-title">Boutique Showcase Photo Slot</div>
+                <p class="text-muted" style="font-size:0.86rem;max-width:42ch;">
+                  Place your original store interior photo in the static images folder:
+                </p>
+                <span class="media-fallback-path">public/images/store.jpeg</span>
+              </div>
+            </div>
+
+            <div class="store-story-card">
+              <div class="store-tagline-pair">
+                <span class="store-tagline-main" data-shop-tagline>STYLE THAT DEFINES YOU</span>
+                <span class="store-tagline-sub" data-shop-secondary-tagline>PREMIUM STYLE. EVERYDAY CONFIDENCE.</span>
+              </div>
+              <p class="section-subcopy">
+                Step into YOS MENS WEAR for sharp formal tailoring, classic shirting, celebration ensembles,
+                and everyday essentials curated for modern Indian gentlemen. Present your Customer ID at checkout
+                to earn verified golden stamps on every qualifying visit.
+              </p>
+              <div class="store-address-line">
+                <i class="fa-solid fa-location-dot"></i>
+                <span data-shop-address>Beside Adishwar Electro World, Shahapur, Karnataka - 585223.</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+                <a
+                  id="store-directions-link"
+                  href="https://www.google.com/maps/search/?api=1&query=YOS+MENS+WEAR+Beside+Adishwar+Electro+World+Shahapur+Karnataka+585223"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-gold btn-sm"
+                >
+                  <i class="fa-solid fa-diamond-turn-right"></i>
+                  <span>Open in Maps</span>
+                </a>
+                <a href="tel:+918880813223" id="store-call-link" class="btn btn-outline btn-sm">
+                  <i class="fa-solid fa-phone"></i>
+                  <span>Call Boutique</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Promotional Video Gallery Carousel -->
+        <section id="video-gallery" class="boutique-section reveal-section" aria-label="Promotional Video Gallery">
+          <div class="boutique-section-head">
+            <div>
+              <div class="section-kicker">Boutique Films</div>
+              <h2 class="section-heading">Promotional Video Gallery</h2>
+              <p class="section-subcopy">
+                Swipe or select a film below to watch our original collections and store showcase.
+              </p>
+            </div>
+            <div class="carousel-arrow-group">
+              <button type="button" id="video-prev-btn" class="carousel-arrow-btn" aria-label="Previous video">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" id="video-next-btn" class="carousel-arrow-btn" aria-label="Next video">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="video-carousel-shell">
+            <div id="video-carousel-viewport" class="video-carousel-viewport">
+              <div id="video-carousel-track" class="video-carousel-track">
+                <!-- Video 1: Muted autoplay enabled ONLY for main promotional video -->
+                <article class="video-slide" data-slide-index="0">
+                  <div class="video-player-wrap">
+                    <video
+                      id="promo-video-0"
+                      class="promo-video-el"
+                      src="/videos/video1.mp4"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      preload="metadata"
+                    ></video>
+                    <div id="video-fallback-0" class="media-fallback-box hidden">
+                      <i class="fa-solid fa-film"></i>
+                      <div class="media-fallback-title">Main Promotional Video (Muted Autoplay)</div>
+                      <p class="text-muted" style="font-size:0.86rem;">Place your original MP4 file at:</p>
+                      <span class="media-fallback-path">public/videos/video1.mp4</span>
+                    </div>
+                  </div>
+                  <div class="video-controls-bar">
+                    <div class="video-slide-meta">
+                      <span class="video-slide-title">01. Signature Collection Film</span>
+                      <span class="video-slide-sub">STYLE THAT DEFINES YOU &middot; Main Feature</span>
+                    </div>
+                    <div class="video-action-group">
+                      <button type="button" class="video-ctrl-btn" data-video-play="0" aria-label="Play or pause video 1">
+                        <i class="fa-solid fa-pause"></i>
+                        <span>Pause</span>
+                      </button>
+                      <button type="button" class="video-ctrl-btn" data-video-mute="0" aria-label="Mute or unmute video 1">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                        <span>Unmute</span>
+                      </button>
+                      <button type="button" class="video-ctrl-btn" data-video-full="0" aria-label="Fullscreen video 1">
+                        <i class="fa-solid fa-expand"></i>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Video 2: Lazy-loaded on slide selection -->
+                <article class="video-slide" data-slide-index="1">
+                  <div class="video-player-wrap">
+                    <video
+                      id="promo-video-1"
+                      class="promo-video-el"
+                      data-src="/videos/video2.mp4"
+                      playsinline
+                      controls
+                      preload="none"
+                    ></video>
+                    <div id="video-fallback-1" class="media-fallback-box hidden">
+                      <i class="fa-solid fa-film"></i>
+                      <div class="media-fallback-title">Promotional Showcase 02</div>
+                      <p class="text-muted" style="font-size:0.86rem;">Place your original MP4 file at:</p>
+                      <span class="media-fallback-path">public/videos/video2.mp4</span>
+                    </div>
+                  </div>
+                  <div class="video-controls-bar">
+                    <div class="video-slide-meta">
+                      <span class="video-slide-title">02. Tailored Craft &amp; Fit</span>
+                      <span class="video-slide-sub">PREMIUM STYLE. EVERYDAY CONFIDENCE.</span>
+                    </div>
+                    <div class="video-action-group">
+                      <button type="button" class="video-ctrl-btn" data-video-play="1" aria-label="Play or pause video 2">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Play</span>
+                      </button>
+                      <button type="button" class="video-ctrl-btn" data-video-mute="1" aria-label="Mute or unmute video 2">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>Mute</span>
+                      </button>
+                      <button type="button" class="video-ctrl-btn" data-video-full="1" aria-label="Fullscreen video 2">
+                        <i class="fa-solid fa-expand"></i>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Video 3: Lazy-loaded on slide selection -->
+                <article class="video-slide" data-slide-index="2">
+                  <div class="video-player-wrap">
+                    <video
+                      id="promo-video-2"
+                      class="promo-video-el"
+                      data-src="/videos/video3.mp4"
+                      playsinline
+                      controls
+                      preload="none"
+                    ></video>
+                    <div id="video-fallback-2" class="media-fallback-box hidden">
+                      <i class="fa-solid fa-film"></i>
+                      <div class="media-fallback-title">Promotional Showcase 03</div>
+                      <p class="text-muted" style="font-size:0.86rem;">Place your original MP4 file at:</p>
+                      <span class="media-fallback-path">public/videos/video3.mp4</span>
+                    </div>
+                  </div>
+                  <div class="video-controls-bar">
+                    <div class="video-slide-meta">
+                      <span class="video-slide-title">03. Store Lookbook Reel</span>
+                      <span class="video-slide-sub">YOS MENS WEAR &middot; Shahapur</span>
+                    </div>
+                    <div class="video-action-group">
+                      <button type="button" class="video-ctrl-btn" data-video-play="2" aria-label="Play or pause video 3">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Play</span>
+                      </button>
+                      <button type="button" class="video-ctrl-btn" data-video-mute="2" aria-label="Mute or unmute video 3">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>Mute</span>
+                      </button>
+                      <button type="button" class="video-ctrl-btn" data-video-full="2" aria-label="Fullscreen video 3">
+                        <i class="fa-solid fa-expand"></i>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel-nav-row">
+              <div class="carousel-tabs" role="tablist" aria-label="Select promotional video">
+                <button type="button" class="carousel-tab-btn active" data-slide-tab="0" role="tab" aria-selected="true">
+                  01 &middot; Main Film
+                </button>
+                <button type="button" class="carousel-tab-btn" data-slide-tab="1" role="tab" aria-selected="false">
+                  02 &middot; Craft &amp; Fit
+                </button>
+                <button type="button" class="carousel-tab-btn" data-slide-tab="2" role="tab" aria-selected="false">
+                  03 &middot; Lookbook
+                </button>
+              </div>
+              <span class="text-muted font-mono" style="font-size:0.8rem;" id="video-slide-counter">1 / 3</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Contact and Social Media Section -->
+        <section id="contact-social" class="boutique-section reveal-section" aria-label="Contact and Social Media">
+          <div class="boutique-section-head">
+            <div>
+              <div class="section-kicker">Connect &amp; Visit</div>
+              <h2 class="section-heading" data-shop-name>YOS MENS WEAR</h2>
+              <p class="section-subcopy">
+                Present your Customer ID in-store to earn stamps or reach us anytime via WhatsApp, Instagram, or phone.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <a
+              id="contact-instagram-card"
+              href="https://www.instagram.com/yosmenswear/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-tile"
+            >
+              <span class="contact-tile-icon ig"><i class="fa-brands fa-instagram"></i></span>
+              <div>
+                <div class="contact-tile-label">Instagram</div>
+                <div class="contact-tile-value" id="contact-instagram-handle">@yosmenswear</div>
+              </div>
+            </a>
+
+            <a
+              id="contact-whatsapp-card"
+              href="https://wa.me/918880813223"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-tile"
+            >
+              <span class="contact-tile-icon wa"><i class="fa-brands fa-whatsapp"></i></span>
+              <div>
+                <div class="contact-tile-label">WhatsApp</div>
+                <div class="contact-tile-value font-mono" id="contact-whatsapp-value">+91 8880813223</div>
+              </div>
+            </a>
+
+            <a id="contact-phone-card" href="tel:+918880813223" class="contact-tile">
+              <span class="contact-tile-icon phone"><i class="fa-solid fa-phone"></i></span>
+              <div>
+                <div class="contact-tile-label">Call Boutique</div>
+                <div class="contact-tile-value font-mono" id="contact-phone-value">+91 8880813223</div>
+              </div>
+            </a>
+
+            <a
+              id="contact-location-card"
+              href="https://www.google.com/maps/search/?api=1&query=YOS+MENS+WEAR+Beside+Adishwar+Electro+World+Shahapur+Karnataka+585223"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-tile"
+            >
+              <span class="contact-tile-icon location"><i class="fa-solid fa-location-dot"></i></span>
+              <div>
+                <div class="contact-tile-label">Store Location</div>
+                <div class="contact-tile-value" data-shop-address>
+                  Beside Adishwar Electro World, Shahapur, Karnataka - 585223.
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Fullscreen Image Lightbox Modal -->
+    <div id="image-lightbox" class="image-lightbox hidden" role="dialog" aria-modal="true" aria-label="Fullscreen image viewer">
+      <button type="button" id="lightbox-close-btn" class="lightbox-close-btn" aria-label="Close fullscreen image">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Fullscreen store preview" class="lightbox-img" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <script type="module" src="/js/customer-dashboard.js?v=20261208"></script>
+  </body>
+</html>

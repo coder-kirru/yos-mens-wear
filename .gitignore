@@ -1,0 +1,11 @@
+node_modules/
+build/
+dist/
+coverage/
+.aistudio/
+.DS_Store
+*.log
+npm-debug.log*
+.env*
+!.env.example
+*.local

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transaction History — YOS MENS WEAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-common.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-pages.css?v=20261208" />
+  </head>
+  <body>
+    <div id="admin-layout" class="admin-layout">
+      <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+      <aside class="admin-sidebar" aria-label="Admin sidebar navigation">
+        <div class="sidebar-top">
+          <div class="sidebar-brand">
+            <a href="/owner/dashboard" class="sidebar-brand-link">
+              <img src="/images/yos-crest.svg" alt="YOS" />
+              <span class="sidebar-brand-text">YOS ADMIN</span>
+            </a>
+            <button type="button" id="sidebar-collapse-btn" class="sidebar-collapse-btn" aria-label="Collapse sidebar">
+              <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="/owner/dashboard" class="sidebar-link" data-nav="overview"><i class="fa-solid fa-chart-pie"></i><span class="sidebar-label">Overview</span></a>
+            <a href="/owner/customers" class="sidebar-link" data-nav="customers"><i class="fa-solid fa-users"></i><span class="sidebar-label">All Customers</span></a>
+            <a href="/owner/customers?action=add" class="sidebar-link" data-nav="add-customer"><i class="fa-solid fa-user-plus"></i><span class="sidebar-label">Add Customer</span></a>
+            <a href="/owner/customers?mode=stamps" class="sidebar-link" data-nav="stamps"><i class="fa-solid fa-stamp"></i><span class="sidebar-label">Stamp Management</span></a>
+            <a href="/owner/rewards" class="sidebar-link" data-nav="rewards"><i class="fa-solid fa-gift"></i><span class="sidebar-label">Rewards</span></a>
+            <a href="/owner/transactions" class="sidebar-link" data-nav="transactions"><i class="fa-solid fa-clock-rotate-left"></i><span class="sidebar-label">Transaction History</span></a>
+            <a href="/owner/security" class="sidebar-link" data-nav="security"><i class="fa-solid fa-shield-halved"></i><span class="sidebar-label">Security Settings</span></a>
+            <a href="/owner/settings" class="sidebar-link" data-nav="settings"><i class="fa-solid fa-sliders"></i><span class="sidebar-label">Shop Settings</span></a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button type="button" id="owner-logout-btn" class="sidebar-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="sidebar-label">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="admin-page-title">Stamp Transaction History</h1>
+          </div>
+          <div class="admin-owner-meta">
+            <span id="admin-shop-name">YOS MENS WEAR</span>
+            <span aria-hidden="true">&middot;</span>
+            <strong id="admin-owner-name" style="color:var(--gold-primary);">Owner</strong>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <section class="toolbar-row">
+            <div class="toolbar-filters">
+              <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="tx-search-input" type="search" class="form-input" placeholder="Search Transaction ID, Customer ID, or Name..." />
+              </div>
+
+              <select id="tx-action-filter" class="form-select" style="width:auto;">
+                <option value="all">All Actions</option>
+                <option value="ADD_STAMP">Add Stamp</option>
+                <option value="REMOVE_STAMP">Remove Stamp</option>
+                <option value="RESET_STAMPS">Reset Stamps</option>
+                <option value="REDEEM_REWARD">Redeem Reward</option>
+              </select>
+
+              <input id="tx-date-from" type="date" class="form-input" style="width:auto;" aria-label="From date" />
+              <input id="tx-date-to" type="date" class="form-input" style="width:auto;" aria-label="To date" />
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Customer</th>
+                  <th>Action</th>
+                  <th>Stamp Change</th>
+                  <th>Authorized By</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-table-body"></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/owner-transactions.js?v=20261208"></script>
+  </body>
+</html>

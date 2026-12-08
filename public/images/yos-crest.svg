@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="goldGrad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5E6B3"/>
+      <stop offset="45%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7616"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="48" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.65"/>
+  <path d="M44 35L60 27L76 35L72 42H48L44 35Z" fill="url(#goldGrad)"/>
+  <text x="60" y="70" text-anchor="middle" fill="url(#goldGrad)" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" letter-spacing="4">YOS</text>
+  <text x="60" y="86" text-anchor="middle" fill="#D4AF37" font-family="Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="2.8" opacity="0.9">MENS WEAR</text>
+</svg>

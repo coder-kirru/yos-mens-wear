@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reward Management — YOS MENS WEAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/auth.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-common.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-pages.css?v=20261208" />
+  </head>
+  <body>
+    <div id="admin-layout" class="admin-layout">
+      <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+      <aside class="admin-sidebar" aria-label="Admin sidebar navigation">
+        <div class="sidebar-top">
+          <div class="sidebar-brand">
+            <a href="/owner/dashboard" class="sidebar-brand-link">
+              <img src="/images/yos-crest.svg" alt="YOS" />
+              <span class="sidebar-brand-text">YOS ADMIN</span>
+            </a>
+            <button type="button" id="sidebar-collapse-btn" class="sidebar-collapse-btn" aria-label="Collapse sidebar">
+              <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="/owner/dashboard" class="sidebar-link" data-nav="overview"><i class="fa-solid fa-chart-pie"></i><span class="sidebar-label">Overview</span></a>
+            <a href="/owner/customers" class="sidebar-link" data-nav="customers"><i class="fa-solid fa-users"></i><span class="sidebar-label">All Customers</span></a>
+            <a href="/owner/customers?action=add" class="sidebar-link" data-nav="add-customer"><i class="fa-solid fa-user-plus"></i><span class="sidebar-label">Add Customer</span></a>
+            <a href="/owner/customers?mode=stamps" class="sidebar-link" data-nav="stamps"><i class="fa-solid fa-stamp"></i><span class="sidebar-label">Stamp Management</span></a>
+            <a href="/owner/rewards" class="sidebar-link" data-nav="rewards"><i class="fa-solid fa-gift"></i><span class="sidebar-label">Rewards</span></a>
+            <a href="/owner/transactions" class="sidebar-link" data-nav="transactions"><i class="fa-solid fa-clock-rotate-left"></i><span class="sidebar-label">Transaction History</span></a>
+            <a href="/owner/security" class="sidebar-link" data-nav="security"><i class="fa-solid fa-shield-halved"></i><span class="sidebar-label">Security Settings</span></a>
+            <a href="/owner/settings" class="sidebar-link" data-nav="settings"><i class="fa-solid fa-sliders"></i><span class="sidebar-label">Shop Settings</span></a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button type="button" id="owner-logout-btn" class="sidebar-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="sidebar-label">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="admin-page-title">Rewards &amp; Redemptions</h1>
+          </div>
+          <div class="admin-owner-meta">
+            <span id="admin-shop-name">YOS MENS WEAR</span>
+            <span aria-hidden="true">&middot;</span>
+            <strong id="admin-owner-name" style="color:var(--gold-primary);">Owner</strong>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <div id="pin-warning-banner" class="pin-warning-banner hidden">
+            <div class="pin-warning-text">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Change the temporary default PIN (0000) in Security Settings before redeeming rewards.</span>
+            </div>
+            <a href="/owner/security" class="btn btn-gold btn-sm">Change Security PIN</a>
+          </div>
+
+          <section class="toolbar-row">
+            <div class="toolbar-filters">
+              <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="rewards-search-input" type="search" class="form-input" placeholder="Search by Reward ID, Customer, or Reward name..." />
+              </div>
+
+              <div class="segmented-tabs">
+                <button type="button" class="segmented-tab active" data-status="all">All</button>
+                <button type="button" class="segmented-tab" data-status="unlocked">Unlocked</button>
+                <button type="button" class="segmented-tab" data-status="redeemed">Redeemed</button>
+                <button type="button" class="segmented-tab" data-status="cancelled">Cancelled</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Reward ID</th>
+                  <th>Customer</th>
+                  <th>Reward Name</th>
+                  <th>Status</th>
+                  <th>Timeline</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="rewards-table-body"></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/owner-rewards.js?v=20261208"></script>
+  </body>
+</html>

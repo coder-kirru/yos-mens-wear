@@ -1,0 +1,913 @@
+.customer-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 16px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.dashboard-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Smooth fashion-brand section entrance animations (compositor-only) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 1. Brand Logo & Welcome Section */
+.welcome-banner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.welcome-brand-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.welcome-brand-crest {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  padding: 2px;
+  background: #0d0d0d;
+  flex-shrink: 0;
+}
+
+.welcome-brand-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-primary);
+  line-height: 1.1;
+}
+
+.welcome-brand-tagline {
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--silver-primary);
+  margin-top: 2px;
+}
+
+.welcome-greeting {
+  font-size: 0.82rem;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+.welcome-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.12;
+  margin-top: 2px;
+}
+
+.welcome-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.welcome-secondary-tagline {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--silver-primary);
+  border: 1px solid var(--border-silver);
+  background: rgba(192, 198, 207, 0.05);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+}
+
+/* 2 & 3. Existing 6-Stamp Loyalty Card & Reward Progress */
+.loyalty-card {
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(28, 28, 28, 0.95) 0%, rgba(12, 12, 12, 0.98) 100%);
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.loyalty-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.loyalty-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.loyalty-brand-lockup img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.loyalty-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-primary);
+}
+
+.loyalty-brand-tagline {
+  font-size: 0.78rem;
+  color: var(--silver-primary);
+  letter-spacing: 0.06em;
+}
+
+.stamp-counter-readout {
+  text-align: right;
+}
+
+.stamp-counter-value {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.stamp-counter-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* 3-column x 2-row circular stamp grid */
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 8px 0;
+}
+
+.stamp-slot {
+  aspect-ratio: 1 / 1;
+  max-width: 120px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+  transition: transform var(--transition-med), box-shadow var(--transition-med);
+}
+
+.stamp-slot-empty {
+  background: #121212;
+  border: 2px dashed rgba(212, 175, 55, 0.45);
+  color: var(--text-secondary);
+}
+
+.stamp-slot-num {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(212, 175, 55, 0.75);
+}
+
+.stamp-slot-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stamp-slot-filled {
+  background: var(--gold-gradient);
+  border: 2px solid #f7ecc1;
+  color: #080808;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+  animation: stamp-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stamp-slot-filled .stamp-crest-mark {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.stamp-slot-filled i {
+  font-size: 1.05rem;
+}
+
+@keyframes stamp-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-8deg);
+  }
+  70% {
+    transform: scale(0.95) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.progress-message {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.progress-remaining {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #0b0b0b;
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--gold-gradient);
+  transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reward-banner {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold);
+  background: rgba(212, 175, 55, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.reward-banner-unlocked {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.07));
+  border-color: var(--gold-primary);
+}
+
+.reward-banner-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.reward-banner-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.reward-banner-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.stat-tile {
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-silver);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-tile-label {
+  font-size: 0.78rem;
+  color: var(--silver-primary);
+}
+
+.stat-tile-value {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+/* Shared Section Headers for Boutique Showcase */
+.boutique-section {
+  padding: 26px;
+  background: linear-gradient(160deg, rgba(22, 22, 22, 0.94) 0%, rgba(11, 11, 11, 0.98) 100%);
+  border: 1px solid var(--border-silver);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.boutique-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-kicker {
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+.section-subcopy {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 56ch;
+}
+
+/* 4. Premium Brand Banner (img2.jpeg) — preserves original aspect ratio */
+.media-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  background: #060606;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-frame-image {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  display: block;
+  cursor: zoom-in;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.media-frame:hover .media-frame-image {
+  transform: scale(1.012);
+}
+
+.media-fullscreen-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 8, 8, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-silver);
+  color: var(--silver-bright);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.media-fullscreen-btn:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+.media-caption-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 18px 14px;
+  background: linear-gradient(to top, rgba(8, 8, 8, 0.92), rgba(8, 8, 8, 0.45), transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.media-caption-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.media-caption-sub {
+  font-size: 0.82rem;
+  color: var(--silver-primary);
+  letter-spacing: 0.08em;
+}
+
+.media-fallback-box {
+  width: 100%;
+  min-height: 240px;
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  background: radial-gradient(circle at top right, rgba(192, 198, 207, 0.08), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.08), transparent 55%),
+    #0c0c0c;
+  color: var(--silver-primary);
+}
+
+.media-fallback-box i {
+  font-size: 2rem;
+  color: var(--gold-primary);
+}
+
+.media-fallback-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.media-fallback-path {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid var(--border-gold);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* 5. Explore Our Store Section (img 1.jpeg) */
+.explore-store-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.store-story-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.store-tagline-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-silver);
+}
+
+.store-tagline-main {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
+.store-tagline-sub {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--silver-primary);
+}
+
+.store-address-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.store-address-line i {
+  color: var(--gold-primary);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* 6. Promotional Video Gallery Carousel */
+.video-carousel-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.video-carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold);
+  background: #050505;
+  touch-action: pan-y;
+}
+
+.video-carousel-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.video-slide {
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #050505;
+}
+
+.video-player-wrap {
+  position: relative;
+  width: 100%;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promo-video-el {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  display: block;
+  background: #050505;
+}
+
+.video-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: #101010;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.video-slide-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.video-slide-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.video-slide-sub {
+  font-size: 0.78rem;
+  color: var(--silver-primary);
+}
+
+.video-action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-silver);
+  color: var(--silver-bright);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.video-ctrl-btn:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.carousel-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.carousel-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.carousel-tab-btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: #121212;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.carousel-tab-btn.active {
+  border-color: var(--gold-primary);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--gold-bright);
+}
+
+.carousel-arrow-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: #141414;
+  border: 1px solid var(--border-silver);
+  color: var(--silver-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.carousel-arrow-btn:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+}
+
+/* 7. Contact & Social Media Section */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.contact-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: #111111;
+  border: 1px solid var(--border-silver);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.contact-tile:hover {
+  border-color: var(--gold-primary);
+  transform: translateY(-2px);
+}
+
+.contact-tile-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.contact-tile-icon.ig {
+  color: #ffffff;
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+}
+
+.contact-tile-icon.wa {
+  color: #ffffff;
+  background: #25d366;
+}
+
+.contact-tile-icon.phone {
+  color: #080808;
+  background: var(--silver-gradient);
+}
+
+.contact-tile-icon.location {
+  color: #080808;
+  background: var(--gold-gradient);
+}
+
+.contact-tile-label {
+  font-size: 0.76rem;
+  color: var(--silver-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.contact-tile-value {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+/* Fullscreen Image Lightbox */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(5, 5, 5, 0.94);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 14px;
+}
+
+.lightbox-close-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(22, 22, 22, 0.9);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox-close-btn:hover {
+  background: var(--gold-gradient);
+  color: #080808;
+}
+
+.lightbox-img {
+  max-width: min(94vw, 1180px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-silver);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+}
+
+.lightbox-caption {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--gold-bright);
+  text-align: center;
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 80;
+}
+
+@media (max-width: 768px) {
+  .explore-store-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .boutique-section {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 540px) {
+  .loyalty-card {
+    padding: 20px 16px;
+  }
+
+  .loyalty-card-header {
+    flex-wrap: wrap;
+  }
+
+  .stamp-counter-readout {
+    text-align: left;
+  }
+
+  .stamp-grid {
+    gap: 12px;
+  }
+
+  .stats-strip {
+    grid-template-columns: 1fr;
+  }
+}

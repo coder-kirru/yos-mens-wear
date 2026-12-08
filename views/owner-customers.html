@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer &amp; Stamp Management — YOS MENS WEAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208" />
+    <link rel="stylesheet" href="/css/auth.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-common.css?v=20261208" />
+    <link rel="stylesheet" href="/css/admin-pages.css?v=20261208" />
+  </head>
+  <body>
+    <div id="admin-layout" class="admin-layout">
+      <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+      <aside class="admin-sidebar" aria-label="Admin sidebar navigation">
+        <div class="sidebar-top">
+          <div class="sidebar-brand">
+            <a href="/owner/dashboard" class="sidebar-brand-link">
+              <img src="/images/yos-crest.svg" alt="YOS" />
+              <span class="sidebar-brand-text">YOS ADMIN</span>
+            </a>
+            <button type="button" id="sidebar-collapse-btn" class="sidebar-collapse-btn" aria-label="Collapse sidebar">
+              <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="/owner/dashboard" class="sidebar-link" data-nav="overview">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span class="sidebar-label">Overview</span>
+            </a>
+            <a href="/owner/customers" class="sidebar-link" data-nav="customers">
+              <i class="fa-solid fa-users"></i>
+              <span class="sidebar-label">All Customers</span>
+            </a>
+            <a href="/owner/customers?action=add" class="sidebar-link" data-nav="add-customer">
+              <i class="fa-solid fa-user-plus"></i>
+              <span class="sidebar-label">Add Customer</span>
+            </a>
+            <a href="/owner/customers?mode=stamps" class="sidebar-link" data-nav="stamps">
+              <i class="fa-solid fa-stamp"></i>
+              <span class="sidebar-label">Stamp Management</span>
+            </a>
+            <a href="/owner/rewards" class="sidebar-link" data-nav="rewards">
+              <i class="fa-solid fa-gift"></i>
+              <span class="sidebar-label">Rewards</span>
+            </a>
+            <a href="/owner/transactions" class="sidebar-link" data-nav="transactions">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span class="sidebar-label">Transaction History</span>
+            </a>
+            <a href="/owner/security" class="sidebar-link" data-nav="security">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span class="sidebar-label">Security Settings</span>
+            </a>
+            <a href="/owner/settings" class="sidebar-link" data-nav="settings">
+              <i class="fa-solid fa-sliders"></i>
+              <span class="sidebar-label">Shop Settings</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button type="button" id="owner-logout-btn" class="sidebar-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="sidebar-label">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="admin-page-title">Customers &amp; Stamp Management</h1>
+          </div>
+          <div class="admin-owner-meta">
+            <span id="admin-shop-name">YOS MENS WEAR</span>
+            <span aria-hidden="true">&middot;</span>
+            <strong id="admin-owner-name" style="color:var(--gold-primary);">Owner</strong>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <div id="pin-warning-banner" class="pin-warning-banner hidden">
+            <div class="pin-warning-text">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Temporary default PIN (0000) is active. Change it before issuing or modifying stamps.</span>
+            </div>
+            <a href="/owner/security" class="btn btn-gold btn-sm">Change Security PIN</a>
+          </div>
+
+          <section class="toolbar-row">
+            <div class="toolbar-filters">
+              <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  id="customer-search-input"
+                  type="search"
+                  class="form-input"
+                  placeholder="Search by name, mobile, or Customer ID..."
+                />
+              </div>
+
+              <div class="segmented-tabs" role="tablist" aria-label="Filter customers">
+                <button type="button" class="segmented-tab active" data-filter="all">All</button>
+                <button type="button" class="segmented-tab" data-filter="active">Active (1–5)</button>
+                <button type="button" class="segmented-tab" data-filter="unlocked">Reward Unlocked</button>
+                <button type="button" class="segmented-tab" data-filter="zero">0 Stamps</button>
+              </div>
+
+              <input id="filter-date-from" type="date" class="form-input" style="width:auto;" aria-label="From date" />
+              <input id="filter-date-to" type="date" class="form-input" style="width:auto;" aria-label="To date" />
+            </div>
+
+            <button type="button" id="open-add-customer-btn" class="btn btn-gold">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>Add Customer</span>
+            </button>
+          </section>
+
+          <section class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Mobile Number</th>
+                  <th>Registered</th>
+                  <th>Current Stamps</th>
+                  <th>Earned / Redeemed</th>
+                  <th>Last Activity</th>
+                  <th>Owner Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customers-table-body"></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div id="add-customer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="glass-card modal-panel">
+        <div class="modal-header">
+          <h2 class="modal-title">Add New Customer</h2>
+          <button type="button" id="close-add-customer-modal" class="modal-close-btn" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="add-customer-error" class="alert-box alert-error hidden"></div>
+
+        <form id="add-customer-form" class="auth-form">
+          <div class="form-group">
+            <label for="newCustName" class="form-label">Customer Full Name</label>
+            <input id="newCustName" type="text" class="form-input" placeholder="e.g., Rohan Kapoor" required />
+          </div>
+          <div class="form-group">
+            <label for="newCustPhone" class="form-label">10-Digit Mobile Number</label>
+            <div class="phone-prefix-wrap">
+              <span class="phone-prefix">+91</span>
+              <input id="newCustPhone" type="tel" maxlength="16" inputmode="numeric" class="form-input font-mono" placeholder="9876543210" required />
+            </div>
+          </div>
+          <button type="submit" id="save-new-customer-btn" class="btn btn-gold">
+            <i class="fa-solid fa-check"></i>
+            <span>Create Loyalty Card (0/6)</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Customer Detail Modal -->
+    <div id="customer-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="glass-card modal-panel" style="max-width:680px;">
+        <div class="modal-header">
+          <h2 class="modal-title">Customer Loyalty Card</h2>
+          <button type="button" id="close-detail-modal" class="modal-close-btn" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="customer-detail-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/owner-customers.js?v=20261208"></script>
+  </body>
+</html>
